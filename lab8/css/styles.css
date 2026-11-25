@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #24296b;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #ffffff;
+  padding: 40px 20px 60px;
+  min-height: 100vh;
+}
+
+.section-wrapper {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+.section-wrapper .header-container {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.section-wrapper .header-container .section-title {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 500;
+  color: #ffffff;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #ffffff;
+  letter-spacing: 0.3px;
+}
+.section-wrapper .cards-flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+.section-wrapper .cards-flex-container .event-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+@media (min-width: 576px) {
+  .section-wrapper .cards-flex-container .event-card {
+    width: 195px;
+    max-width: none;
+  }
+}
+@media (min-width: 1024px) {
+  .section-wrapper .cards-flex-container .event-card {
+    width: 174px;
+  }
+}
+.section-wrapper .cards-flex-container .event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.section-wrapper .cards-flex-container .event-card .card-poster {
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+  background-color: #eaeaea;
+}
+.section-wrapper .cards-flex-container .event-card .card-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.section-wrapper .cards-flex-container .event-card .date-section {
+  padding: 14px 12px;
+  text-align: center;
+  color: #1f4e8c;
+  font-size: 13.5px;
+  line-height: 1.45;
+  border-bottom: 1px dashed #b8c2cc;
+  background-color: #ffffff;
+}
+.section-wrapper .cards-flex-container .event-card .title-section {
+  padding: 15px 13px 20px;
+  background-color: #f4f5f7;
+  color: #1a4983;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.42;
+  text-align: left;
+}
+
+/*# sourceMappingURL=styles.css.map */

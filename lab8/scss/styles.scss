@@ -1,0 +1,136 @@
+// 3.6 Змінні кольорів
+$primary-color: #24296b;
+$secondary-color: #1f4e8c;
+$text-color: #ffffff;
+
+$title-text-color: #1a4983;
+$card-bg: #ffffff;
+$card-title-bg: #f4f5f7;
+$poster-bg: #eaeaea;
+$border-color: #b8c2cc;
+
+// 3.7 Змінні шрифтів та розмірів
+$font-family-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$font-size-title: 26px;
+$font-size-card-title: 14.5px;
+$font-size-date: 13.5px;
+
+// 3.9 Мапа брейкпоінтів та міксин
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px
+);
+
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+// Базові стилі
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: $primary-color;
+  font-family: $font-family-main;
+  color: $text-color;
+  padding: 40px 20px 60px;
+  min-height: 100vh;
+}
+
+// 3.8 Вкладеність за ієрархією HTML
+.section-wrapper {
+  max-width: 1220px;
+  margin: 0 auto;
+
+  .header-container {
+    text-align: center;
+    margin-bottom: 36px;
+
+    .section-title {
+      display: inline-block;
+      font-size: $font-size-title;
+      font-weight: 500;
+      color: $text-color;
+      padding-bottom: 6px;
+      border-bottom: 2px solid $text-color;
+      letter-spacing: 0.3px;
+    }
+  }
+
+  .cards-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+
+    .event-card {
+      background-color: $card-bg;
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      // Адаптивність через міксин з п. 3.9
+      @include respond-to(mobile) {
+        width: 195px;
+        max-width: none;
+      }
+
+      @include respond-to(desktop) {
+        width: 174px;
+      }
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      }
+
+      .card-poster {
+        width: 100%;
+        height: 100px;
+        overflow: hidden;
+        background-color: $poster-bg;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+      }
+
+      .date-section {
+        padding: 14px 12px;
+        text-align: center;
+        color: $secondary-color;
+        font-size: $font-size-date;
+        line-height: 1.45;
+        border-bottom: 1px dashed $border-color;
+        background-color: $card-bg;
+      }
+
+      .title-section {
+        padding: 15px 13px 20px;
+        background-color: $card-title-bg;
+        color: $title-text-color;
+        font-size: $font-size-card-title;
+        font-weight: 500;
+        line-height: 1.42;
+        text-align: left;
+      }
+    }
+  }
+}
