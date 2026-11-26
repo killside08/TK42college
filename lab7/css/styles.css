@@ -1,0 +1,237 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #1a4983;
+}
+
+/* =========================================================
+   Пункт 3.5: HEADER (#events_container) — Події на Flexbox
+   ========================================================= */
+header#events_container {
+  background-color: #24296b;
+  color: #ffffff;
+  padding: 40px 20px 60px;
+}
+
+.section-wrapper {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.header-container {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.section-title {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 500;
+  color: #ffffff;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.cards-flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.event-card {
+  background-color: #ffffff;
+  width: 174px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.card-poster {
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+  background-color: #eaeaea;
+}
+
+.card-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.date-section {
+  padding: 14px 12px;
+  text-align: center;
+  color: #1f4e8c;
+  font-size: 13.5px;
+  line-height: 1.45;
+  border-bottom: 1px dashed #b8c2cc;
+  background-color: #ffffff;
+}
+
+.title-section {
+  padding: 15px 13px 20px;
+  background-color: #f4f5f7;
+  color: #1a4983;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.42;
+  text-align: left;
+}
+
+/* =========================================================
+   Пункт 3.6: MAIN (div.main-container) — Новини на CSS Grid
+   ========================================================= */
+main {
+  background-color: #ffffff;
+  padding: 45px 20px 65px;
+}
+
+div.main-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.news-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.news-section-title {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 400;
+  color: #0e4a86;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #0e4a86;
+  letter-spacing: 0.2px;
+}
+
+/* Сітка новин (Desktop за замовчуванням: 4 колонки) */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #f4f5f7;
+  text-decoration: none;
+  color: #135596;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.news-poster {
+  position: relative;
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.news-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Плашка з датою поверх фото знизу */
+.news-date {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(88, 92, 98, 0.85);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  padding: 5px 10px;
+  text-transform: uppercase;
+}
+
+.news-title {
+  padding: 16px 16px 22px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: #135596;
+  flex-grow: 1;
+}
+
+/* =========================================================
+   Пункт 3.7: Адаптивність для 3 брейкпоінтів
+   ========================================================= */
+
+/* Desktop: 1024px і більше — 4 колонки новин */
+@media (min-width: 1024px) {
+  .news-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablet (планшети): 768px – 1023px — 2 колонки новин */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .event-card {
+    width: 210px;
+  }
+}
+
+/* Mobile (мобільні пристрої): до 767px — 1 колонка новин */
+@media (max-width: 767px) {
+  header#events_container {
+    padding: 30px 15px 40px;
+  }
+
+  .section-title,
+  .news-section-title {
+    font-size: 22px;
+  }
+
+  .cards-flex-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .event-card {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-poster {
+    height: 200px;
+  }
+}
