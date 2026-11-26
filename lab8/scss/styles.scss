@@ -1,19 +1,26 @@
+@use 'sass:map';
+
 // 3.6 Змінні кольорів
 $primary-color: #24296b;
-$secondary-color: #1f4e8c;
+$secondary-color: #135596;
 $text-color: #ffffff;
 
+$date-text-color: #1f4e8c;
 $title-text-color: #1a4983;
+$news-heading-color: #0e4a86;
 $card-bg: #ffffff;
 $card-title-bg: #f4f5f7;
 $poster-bg: #eaeaea;
-$border-color: #b8c2cc;
+$border-dashed-color: #b8c2cc;
+$date-badge-bg: rgba(88, 92, 98, 0.85);
 
 // 3.7 Змінні шрифтів та розмірів
 $font-family-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-$font-size-title: 26px;
+$font-size-section-title: 26px;
+$font-size-section-title-mob: 22px;
 $font-size-card-title: 14.5px;
-$font-size-date: 13.5px;
+$font-size-event-date: 13.5px;
+$font-size-news-date: 11px;
 
 // 3.9 Мапа брейкпоінтів та міксин
 $breakpoints: (
@@ -23,14 +30,14 @@ $breakpoints: (
 );
 
 @mixin respond-to($breakpoint) {
-  @if map-has-key($breakpoints, $breakpoint) {
-    @media (min-width: map-get($breakpoints, $breakpoint)) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
       @content;
     }
   }
 }
 
-// Базові стилі
+// Базове скидання стилів
 * {
   box-sizing: border-box;
   margin: 0;
@@ -38,98 +45,219 @@ $breakpoints: (
 }
 
 body {
-  background-color: $primary-color;
   font-family: $font-family-main;
-  color: $text-color;
-  padding: 40px 20px 60px;
-  min-height: 100vh;
+  background-color: $card-bg;
+  color: $title-text-color;
 }
 
-// 3.8 Вкладеність за ієрархією HTML
-.section-wrapper {
-  max-width: 1220px;
-  margin: 0 auto;
+// =========================================================
+// 3.8 Вкладеність: HEADER (#events_container) — Flexbox
+// =========================================================
+header#events_container {
+  background-color: $primary-color;
+  color: $text-color;
+  padding: 30px 15px 40px;
 
-  .header-container {
-    text-align: center;
-    margin-bottom: 36px;
-
-    .section-title {
-      display: inline-block;
-      font-size: $font-size-title;
-      font-weight: 500;
-      color: $text-color;
-      padding-bottom: 6px;
-      border-bottom: 2px solid $text-color;
-      letter-spacing: 0.3px;
-    }
+  @include respond-to(tablet) {
+    padding: 40px 20px 60px;
   }
 
-  .cards-flex-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 20px;
+  .section-wrapper {
+    max-width: 1220px;
+    margin: 0 auto;
 
-    .event-card {
-      background-color: $card-bg;
-      width: 100%;
-      max-width: 320px;
+    .header-container {
+      text-align: center;
+      margin-bottom: 36px;
+
+      .section-title {
+        display: inline-block;
+        font-size: $font-size-section-title-mob;
+        font-weight: 500;
+        color: $text-color;
+        padding-bottom: 6px;
+        border-bottom: 2px solid $text-color;
+        letter-spacing: 0.3px;
+
+        @include respond-to(tablet) {
+          font-size: $font-size-section-title;
+        }
+      }
+    }
+
+    .cards-flex-container {
       display: flex;
       flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      align-items: center;
+      gap: 20px;
 
-      // Адаптивність через міксин з п. 3.9
       @include respond-to(mobile) {
-        width: 195px;
-        max-width: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .event-card {
+        background-color: $card-bg;
+        width: 100%;
+        max-width: 340px;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        @include respond-to(mobile) {
+          width: 210px;
+          max-width: none;
+        }
+
+        @include respond-to(desktop) {
+          width: 174px;
+        }
+
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-poster {
+          width: 100%;
+          height: 100px;
+          overflow: hidden;
+          background-color: $poster-bg;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+        }
+
+        .date-section {
+          padding: 14px 12px;
+          text-align: center;
+          color: $date-text-color;
+          font-size: $font-size-event-date;
+          line-height: 1.45;
+          border-bottom: 1px dashed $border-dashed-color;
+          background-color: $card-bg;
+        }
+
+        .title-section {
+          padding: 15px 13px 20px;
+          background-color: $card-title-bg;
+          color: $title-text-color;
+          font-size: $font-size-card-title;
+          font-weight: 500;
+          line-height: 1.42;
+          text-align: left;
+        }
+      }
+    }
+  }
+}
+
+// =========================================================
+// 3.8 Вкладеність: MAIN (div.main-container) — CSS Grid
+// =========================================================
+main {
+  background-color: $card-bg;
+  padding: 45px 20px 65px;
+
+  div.main-container {
+    max-width: 1140px;
+    margin: 0 auto;
+
+    .news-header {
+      text-align: center;
+      margin-bottom: 34px;
+
+      .news-section-title {
+        display: inline-block;
+        font-size: $font-size-section-title-mob;
+        font-weight: 400;
+        color: $news-heading-color;
+        padding-bottom: 6px;
+        border-bottom: 1.5px solid $news-heading-color;
+        letter-spacing: 0.2px;
+
+        @include respond-to(tablet) {
+          font-size: $font-size-section-title;
+        }
+      }
+    }
+
+    // 3.9 Сітка новин з використанням міксину respond-to
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+
+      @include respond-to(tablet) {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       @include respond-to(desktop) {
-        width: 174px;
+        grid-template-columns: repeat(4, 1fr);
       }
 
-      &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      }
-
-      .card-poster {
-        width: 100%;
-        height: 100px;
-        overflow: hidden;
-        background-color: $poster-bg;
-
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-      }
-
-      .date-section {
-        padding: 14px 12px;
-        text-align: center;
-        color: $secondary-color;
-        font-size: $font-size-date;
-        line-height: 1.45;
-        border-bottom: 1px dashed $border-color;
-        background-color: $card-bg;
-      }
-
-      .title-section {
-        padding: 15px 13px 20px;
+      .news-card {
+        display: flex;
+        flex-direction: column;
         background-color: $card-title-bg;
-        color: $title-text-color;
-        font-size: $font-size-card-title;
-        font-weight: 500;
-        line-height: 1.42;
-        text-align: left;
+        text-decoration: none;
+        color: $secondary-color;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .news-poster {
+          position: relative;
+          width: 100%;
+          height: 200px;
+          overflow: hidden;
+          background-color: $poster-bg;
+
+          @include respond-to(tablet) {
+            height: 165px;
+          }
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+
+          .news-date {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background-color: $date-badge-bg;
+            color: $text-color;
+            font-size: $font-size-news-date;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 5px 10px;
+            text-transform: uppercase;
+          }
+        }
+
+        .news-title {
+          padding: 16px 16px 22px;
+          font-size: $font-size-card-title;
+          font-weight: 600;
+          line-height: 1.42;
+          color: $secondary-color;
+          flex-grow: 1;
+        }
       }
     }
   }

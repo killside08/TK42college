@@ -3,110 +3,258 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Незабаром у Львівській політехніці</title>
+  <title>Львівська політехніка — Події та Новини</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <section class="section-wrapper">
-    <div class="header-container">
-      <h2 class="section-title">Незабаром у Львівській політехніці</h2>
+  <!-- Блок header на Flexbox (1-й варіант: header#events_container) -->
+  <header id="events_container">
+    <div class="section-wrapper">
+      <div class="header-container">
+        <h2 class="section-title">Незабаром у Львівській політехніці</h2>
+      </div>
+
+      <div class="cards-flex-container">
+
+        <!-- Картка події 1 -->
+        <a href="#event-1" class="event-card">
+          <div class="card-poster">
+            <img src="photos/spilno_dlya_predkiv_photo1.jpg" alt="Спільно для предків – Прикордоння: наша спільна спадщина">
+          </div>
+          <div class="date-section">
+            пт., 13 листоп.,<br>
+            10:00 – сб., 14<br>
+            листоп., 15:00
+          </div>
+          <div class="title-section">
+            Міжнародна науково-практична конференція «Спільно для предків – Прикордоння: наша спільна спадщина. Роль волонтерства у збереженні культурної спадщини»
+          </div>
+        </a>
+
+        <!-- Картка події 2 -->
+        <a href="#event-2" class="event-card">
+          <div class="card-poster">
+            <img src="photos/den_vidkritux_dverei_photo2.jpg" alt="День відкритих дверей кафедри РЕТС">
+          </div>
+          <div class="date-section">
+            пт., 13 листоп.,<br>
+            11:00 – пт., 13<br>
+            листоп., 16:00
+          </div>
+          <div class="title-section">
+            Від радіолокації та навігації до інтелектуальних систем: кафедра РЕТС запрошує на День відкритих дверей
+          </div>
+        </a>
+
+        <!-- Картка події 3 -->
+        <a href="#event-3" class="event-card">
+          <div class="card-poster">
+            <img src="photos/gala_koncert_photo3.jpg" alt="Гала-концерт Окрилена піснею">
+          </div>
+          <div class="date-section">
+            пт., 13 листоп.,<br>
+            17:00 – пт., 13<br>
+            листоп., 19:00
+          </div>
+          <div class="title-section">
+            «Окрилена піснею»: НТБ запрошує на гала-концерт академічного вокалу
+          </div>
+        </a>
+
+        <!-- Картка події 4 -->
+        <a href="#event-4" class="event-card">
+          <div class="card-poster">
+            <img src="photos/molodijnii_forum_photo4.jpg" alt="XII Міжнародний молодіжний науковий форум Litteris et Artibus">
+          </div>
+          <div class="date-section">
+            чт., 19 листоп.,<br>
+            09:00 – пт., 20<br>
+            листоп., 15:00
+          </div>
+          <div class="title-section">
+            XII Міжнародний молодіжний науковий форум «Litteris et Artibus» (LEA-2026)
+          </div>
+        </a>
+
+        <!-- Картка події 5 -->
+        <a href="#event-5" class="event-card">
+          <div class="card-poster">
+            <img src="photos/meet_up_photo5.jpg" alt="Зустріч MeetUp з Христиною Теличко">
+          </div>
+          <div class="date-section">
+            чт., 19 листоп.,<br>
+            13:00 – чт., 19<br>
+            листоп., 15:00
+          </div>
+          <div class="title-section">
+            Запрошуємо на зустріч MeetUp з Христиною Теличко, Competence Operations Lead в компанії N-iX
+          </div>
+        </a>
+
+        <!-- Картка події 6 -->
+        <a href="#event-6" class="event-card">
+          <div class="card-poster">
+            <img src="photos/stydentska_praktuchna_photo6.jpg" alt="V Міжнародна студентська науково-практична конференція">
+          </div>
+          <div class="date-section">
+            чт., 26 листоп.,<br>
+            09:30 – чт., 26<br>
+            листоп., 18:00
+          </div>
+          <div class="title-section">
+            V Міжнародна студентська науково-практична конференція «Організаційні, правові та психолого-педагогічні аспекти реалізації професійної мобільності студентів у період війни: реалії та перспективи»
+          </div>
+        </a>
+
+      </div>
     </div>
+  </header>
 
-    <div class="cards-flex-container">
+  <!-- Блок main на CSS Grid ("Новини університету" у div.main-container) -->
+  <main>
+    <div class="main-container">
+      <div class="news-header">
+        <h2 class="news-section-title">Новини університету</h2>
+      </div>
 
-      <!-- Картка 1 -->
-      <a href="#event-1" class="event-card">
-        <div class="card-poster">
-          <img src="photos/spilno_dlya_predkiv_photo1.jpg" alt="Спільно для предків – Прикордоння: наша спільна спадщина">
-        </div>
-        <div class="date-section">
-          пт., 13 листоп.,<br>
-          10:00 – сб., 14<br>
-          листоп., 15:00
-        </div>
-        <div class="title-section">
-          Міжнародна науково-практична конференція «Спільно для предків – Прикордоння: наша спільна спадщина. Роль волонтерства у збереженні культурної спадщини»
-        </div>
-      </a>
+      <div class="news-grid">
 
-      <!-- Картка 2 -->
-      <a href="#event-2" class="event-card">
-        <div class="card-poster">
-          <img src="photos/den_vidkritux_dverei_photo2.jpg" alt="День відкритих дверей кафедри РЕТС">
-        </div>
-        <div class="date-section">
-          пт., 13 листоп.,<br>
-          11:00 – пт., 13<br>
-          листоп., 16:00
-        </div>
-        <div class="title-section">
-          Від радіолокації та навігації до інтелектуальних систем: кафедра РЕТС запрошує на День відкритих дверей
-        </div>
-      </a>
+        <!-- Новина 1 -->
+        <a href="#news-1" class="news-card">
+          <div class="news-poster">
+            <img src="photos/predstavnuku_politehniku.jpg" alt="Представники Львівської політехніки розповіли молоді Вараша">
+            <span class="news-date">26 ЛИСТОП. 2026, 12:17</span>
+          </div>
+          <div class="news-title">
+            Представники Львівської політехніки розповіли молоді Вараша про перспективи навчання у галузі енергетики
+          </div>
+        </a>
 
-      <!-- Картка 3 -->
-      <a href="#event-3" class="event-card">
-        <div class="card-poster">
-          <img src="photos/gala_koncert_photo3.jpg" alt="Гала-концерт Окрилена піснею">
-        </div>
-        <div class="date-section">
-          пт., 13 листоп.,<br>
-          17:00 – пт., 13<br>
-          листоп., 19:00
-        </div>
-        <div class="title-section">
-          «Окрилена піснею»: НТБ запрошує на гала-концерт академічного вокалу
-        </div>
-      </a>
+        <!-- Новина 2 -->
+        <a href="#news-2" class="news-card">
+          <div class="news-poster">
+            <img src="photos/rozraxynik_finansiv.jpg" alt="МОН відкрило подання даних для розрахунку базового фінансування">
+            <span class="news-date">26 ЛИСТОП. 2026, 11:54</span>
+          </div>
+          <div class="news-title">
+            МОН відкрило подання даних для розрахунку базового фінансування науки на 2027 рік
+          </div>
+        </a>
 
-      <!-- Картка 4 -->
-      <a href="#event-4" class="event-card">
-        <div class="card-poster">
-          <img src="photos/molodijnii_forum_photo4.jpg" alt="XII Міжнародний молодіжний науковий форум Litteris et Artibus">
-        </div>
-        <div class="date-section">
-          чт., 19 листоп.,<br>
-          09:00 – пт., 20<br>
-          листоп., 15:00
-        </div>
-        <div class="title-section">
-          XII Міжнародний молодіжний науковий форум «Litteris et Artibus» (LEA-2026)
-        </div>
-      </a>
+        <!-- Новина 3 -->
+        <a href="#news-3" class="news-card">
+          <div class="news-poster">
+            <img src="photos/conferensia.jpg" alt="В ІГСН відбулася XII конференція в межах форуму Litteris et Artibus">
+            <span class="news-date">26 ЛИСТОП. 2026, 11:05</span>
+          </div>
+          <div class="news-title">
+            В ІГСН відбулася XII конференція в межах Міжнародного форуму молодих науковців «Litteris et Artibus»
+          </div>
+        </a>
 
-      <!-- Картка 5 -->
-      <a href="#event-5" class="event-card">
-        <div class="card-poster">
-          <img src="photos/meet_up_photo5.jpg" alt="Зустріч MeetUp з Христиною Теличко">
-        </div>
-        <div class="date-section">
-          чт., 19 листоп.,<br>
-          13:00 – чт., 19<br>
-          листоп., 15:00
-        </div>
-        <div class="title-section">
-          Запрошуємо на зустріч MeetUp з Христиною Теличко, Competence Operations Lead в компанії N-iX
-        </div>
-      </a>
+        <!-- Новина 4 -->
+        <a href="#news-4" class="news-card">
+          <div class="news-poster">
+            <img src="photos/tyrnir_zoloto.jpg" alt="Студент Львівської політехніки Олексій Савчук здобув золото">
+            <span class="news-date">26 ЛИСТОП. 2026, 10:18</span>
+          </div>
+          <div class="news-title">
+            Студент Львівської політехніки Олексій Савчук здобув золото на міжнародному турнірі з бойового самбо в Польщі
+          </div>
+        </a>
 
-      <!-- Картка 6 -->
-      <a href="#event-6" class="event-card">
-        <div class="card-poster">
-          <img src="photos/stydentska_praktuchna_photo6.jpg" alt="V Міжнародна студентська науково-практична конференція">
-        </div>
-        <div class="date-section">
-          чт., 26 листоп.,<br>
-          09:30 – чт., 26<br>
-          листоп., 18:00
-        </div>
-        <div class="title-section">
-          V Міжнародна студентська науково-практична конференція «Організаційні, правові та психолого-педагогічні аспекти реалізації професійної мобільності студентів у період війни: реалії та перспективи»
-        </div>
-      </a>
+        <!-- Новина 5 -->
+        <a href="#news-5" class="news-card">
+          <div class="news-poster">
+            <img src="photos/oko_camera.jpg" alt="Львівська політехніка та компанія ОКО КАМЕРА">
+            <span class="news-date">26 ЛИСТОП. 2026, 09:43</span>
+          </div>
+          <div class="news-title">
+            Львівська політехніка та компанія «ОКО КАМЕРА» домовилися про співпрацю у сфері освіти й науки
+          </div>
+        </a>
 
+        <!-- Новина 6 -->
+        <a href="#news-6" class="news-card">
+          <div class="news-poster">
+            <img src="photos/rektor.jpg" alt="Ректорку Львівської політехніки Наталію Шаховську обрано заступницею голови">
+            <span class="news-date">25 ЛИСТОП. 2026, 21:45</span>
+          </div>
+          <div class="news-title">
+            Ректорку Львівської політехніки Наталію Шаховську обрано заступницею голови Спілки ректорів України
+          </div>
+        </a>
+
+        <!-- Новина 7 -->
+        <a href="#news-7" class="news-card">
+          <div class="news-poster">
+            <img src="photos/kredut.jpg" alt="Кредит на пів мільйона: як у Львівській політехніці провели ESG Finance Day">
+            <span class="news-date">25 ЛИСТОП. 2026, 17:05</span>
+          </div>
+          <div class="news-title">
+            Кредит на пів мільйона: як у Львівській політехніці провели ESG Finance Day
+          </div>
+        </a>
+
+        <!-- Новина 8 -->
+        <a href="#news-8" class="news-card">
+          <div class="news-poster">
+            <img src="photos/finska_programa.jpg" alt="У Львівській політехніці презентували програму підготовки викладачів">
+            <span class="news-date">25 ЛИСТОП. 2026, 15:52</span>
+          </div>
+          <div class="news-title">
+            У Львівській політехніці презентували програму підготовки викладачів Train-the-Trainer від фінських партнерів
+          </div>
+        </a>
+
+        <!-- Новина 9 -->
+        <a href="#news-9" class="news-card">
+          <div class="news-poster">
+            <img src="photos/shkola_italii.jpeg" alt="Сталий розвиток, академічна співпраця та міжкультурний діалог">
+            <span class="news-date">25 ЛИСТОП. 2026, 14:58</span>
+          </div>
+          <div class="news-title">
+            Сталий розвиток, академічна співпраця та міжкультурний діалог: Львівська політехніка на осінній школі в Італії»
+          </div>
+        </a>
+
+        <!-- Новина 10 -->
+        <a href="#news-10" class="news-card">
+          <div class="news-poster">
+            <img src="photos/kiberbezpeka.jpg" alt="Студенти Львівської політехніки стали переможцями змагань з кібербезпеки CTF">
+            <span class="news-date">25 ЛИСТОП. 2026, 14:02</span>
+          </div>
+          <div class="news-title">
+            Студенти Львівської політехніки стали переможцями та призерами міжнародних змагань з кібербезпеки CTF у Кишиневі
+          </div>
+        </a>
+
+        <!-- Новина 11 -->
+        <a href="#news-11" class="news-card">
+          <div class="news-poster">
+            <img src="photos/golodomor.png" alt="Вшанування пам'яті жертв Голодомору-геноциду">
+            <span class="news-date">25 ЛИСТОП. 2026, 12:17</span>
+          </div>
+          <div class="news-title">
+            Вшанування пам'яті жертв Голодомору-геноциду та загиблих в українсько-російській війні, презентація виставки «Голод» Юлії Федорович (Канада)
+          </div>
+        </a>
+
+        <!-- Новина 12 -->
+        <a href="#news-12" class="news-card">
+          <div class="news-poster">
+            <img src="photos/stiv_jarding.jpg" alt="Стів Джардінг у Львівській політехніці">
+            <span class="news-date">25 ЛИСТОП. 2026, 10:56</span>
+          </div>
+          <div class="news-title">
+            Стів Джардінг у Львівській політехніці: про силу комунікації, відповідальне лідерство та мистецтво впливу
+          </div>
+        </a>
+
+      </div>
     </div>
-  </section>
+  </main>
 
 </body>
 </html>
