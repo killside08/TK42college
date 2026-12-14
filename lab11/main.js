@@ -64,4 +64,3 @@ processSet(numbersSet, (value) => {
 });
 
 console.log("Завдання 6 — squaredValues:", squaredValues); // [1, 4, 9, 16]
-```[cite: 1, 2]
